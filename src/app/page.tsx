@@ -143,7 +143,7 @@ export default function HomePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-copper">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-soft">
                 Für wen
               </p>
               <h2 className="mt-3 font-display text-3xl sm:text-4xl">

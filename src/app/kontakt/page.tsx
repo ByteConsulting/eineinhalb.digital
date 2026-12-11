@@ -70,7 +70,7 @@ export default function ContactPage() {
                 <option value="erstgespraech">Kostenloses Erstgespräch</option>
                 <option value="audit">OM Audit</option>
                 <option value="seo-audit">SEO Audit</option>
-                <option value="strategie">OM Strategie</option>
+                <option value="strategie">Nutzerorientiertes Online Marketing</option>
                 <option value="workshop">Workshop</option>
                 <option value="code">Code / Automatisierung</option>
                 <option value="newsletter">GEO-Newsletter</option>

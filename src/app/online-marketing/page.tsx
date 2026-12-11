@@ -46,7 +46,6 @@ export default function OnlineMarketingPage() {
             eyebrow="Zukunftsfähig aufstellen"
             eyebrowVariant="tag"
             title="Nutzerorientiertes Online Marketing"
-            lead="Strategische Ausrichtung, Sichtbarkeit und Begleitung für Marketingteams."
           />
           <div className="mt-8">
             <LinkTile

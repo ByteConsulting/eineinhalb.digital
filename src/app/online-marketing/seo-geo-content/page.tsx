@@ -2,9 +2,11 @@ import {
   Container,
   CtaBand,
   PriceCard,
+  ScribbleQuoteBox,
   Section,
   SectionHeading,
 } from "@/components/sections";
+import { SeoPhases } from "@/components/seo-phases";
 import { Button } from "@/components/ui/button";
 import { pricing } from "@/lib/site";
 import type { Metadata } from "next";
@@ -56,26 +58,26 @@ export default function SeoGeoContentPage() {
             </Button>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="mt-10 space-y-6">
             <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-copper">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-copper-deep">
                 Was wir tun:
               </p>
-              <ul className="mt-4 space-y-2 text-sm text-ink-soft sm:text-base">
+              <ul className="mt-4 grid gap-3 text-sm text-ink-soft sm:grid-cols-2 sm:text-base">
                 <li className="flex gap-2">
-                  <span className="text-copper">▸</span>
+                  <span className="text-copper-deep">▸</span>
                   <span>wir zeigen dir, wie du aktuell im Bereich SEO aufgestellt bist</span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="text-copper">▸</span>
+                  <span className="text-copper-deep">▸</span>
                   <span>wir zeigen dir, was du machen musst, um besser gefunden zu werden</span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="text-copper">▸</span>
+                  <span className="text-copper-deep">▸</span>
                   <span>wir erstellen dir eine umfassende SEO-Strategie und Content-Planung</span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="text-copper">▸</span>
+                  <span className="text-copper-deep">▸</span>
                   <span>wir begleiten dich, so lange du willst</span>
                 </li>
               </ul>
@@ -84,17 +86,12 @@ export default function SeoGeoContentPage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-copper">
-                Hör auf mit SEO Kosmetik!
-              </p>
-              <h3 className="mt-2 font-display text-2xl text-forest">
-                Metadaten, Keyword-Dichte und robots.txt machen dich nicht sichtbar.
-              </h3>
-              <p className="mt-4 text-base leading-relaxed text-ink-soft">
-                Lass uns SEO ordentlich machen.
-              </p>
-            </div>
+            <ScribbleQuoteBox
+              quote="Hör auf mit SEO Kosmetik!"
+              author="Metadaten, Keyword-Dichte und robots.txt machen dich nicht sichtbar"
+            >
+              Lass uns SEO ordentlich machen.
+            </ScribbleQuoteBox>
           </div>
         </Container>
       </Section>
@@ -120,42 +117,10 @@ export default function SeoGeoContentPage() {
         <Container>
           <SectionHeading
             eyebrow="Timing und was du bekommst in einem:"
+            eyebrowVariant="tag"
             title="Ablauf der Zusammenarbeit"
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper">
-                Phase 1
-              </p>
-              <h3 className="mt-2 font-display text-2xl text-forest">
-                Strategische Vorarbeit (ca. 3–4 Wochen)
-              </h3>
-              <p className="mt-3 text-base font-medium text-forest">
-                Wir legen die Basis für eine bessere Sichtbarkeit
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                (Audit, Zielgruppe, Journey, Nachfrage-Analyse, URL-Plan, Keyword-Mapping, Roadmap)
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper">
-                Phase 2
-              </p>
-              <h3 className="mt-2 font-display text-2xl text-forest">
-                SEO-Aktivierung & Monitoring
-              </h3>
-              <p className="mt-1 text-xs text-copper-deep">
-                nach Abschluss Phase 1 / bis mind. 12 Wochen
-              </p>
-              <p className="mt-3 text-base font-medium text-forest">
-                Gemeinsam starten wir die Umsetzung unserer Roadmap.
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                (Content-Entwicklung, Content Management, Monitoring, Digital PR, Beratung und Sparring)
-              </p>
-            </div>
-          </div>
+          <SeoPhases />
         </Container>
       </Section>
 
@@ -220,7 +185,7 @@ export default function SeoGeoContentPage() {
         signoff={"Ich freu mich von dir zu hören!\nTorben"}
         primaryLabel="Erstgespräch vereinbaren"
         secondaryHref="/online-marketing/strategie"
-        secondaryLabel="Zur OM Strategie"
+        secondaryLabel="Nutzerorientiertes Online Marketing"
       />
     </>
   );

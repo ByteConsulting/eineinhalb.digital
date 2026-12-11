@@ -168,10 +168,10 @@ export function PriceCard({
   return (
     <article
       className={cn(
-        "flex h-full flex-col border p-6 sm:p-7",
+        "card-lift flex h-full flex-col border p-6 sm:p-7",
         featured
           ? "border-forest bg-forest text-mist"
-          : "border-line bg-cream",
+          : "border-line bg-cream hover:border-copper/50",
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -184,7 +184,7 @@ export function PriceCard({
           {name}
         </h3>
         {featured ? (
-          <span className="bg-copper px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+          <span className="bg-amber px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-forest-deep">
             Empfohlen
           </span>
         ) : null}
@@ -200,7 +200,7 @@ export function PriceCard({
           / {unit}
         </span>
       </p>
-      <p className={cn("mt-1 text-xs uppercase tracking-[0.16em]", featured ? "text-copper" : "text-copper-deep")}>
+      <p className={cn("mt-1 text-xs uppercase tracking-[0.16em]", featured ? "text-amber-soft" : "text-copper-deep")}>
         Laufzeit {duration}
       </p>
       <p className={cn("mt-5 text-sm", featured ? "text-mist/75" : "text-ink-soft")}>
@@ -210,7 +210,7 @@ export function PriceCard({
       <ul className="mt-5 flex-1 space-y-2.5 text-sm">
         {includes.map((item) => (
           <li key={item} className="flex gap-2">
-            <span className={featured ? "text-copper" : "text-forest"} aria-hidden>
+            <span className={featured ? "text-amber-soft" : "text-forest"} aria-hidden>
               ▸
             </span>
             <span className={featured ? "text-mist/85" : "text-ink-soft"}>{item}</span>
@@ -270,7 +270,7 @@ export function CheckList({
             className={cn(
               "mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center text-[11px] font-bold",
               tone === "light"
-                ? "bg-white/15 text-copper"
+                ? "bg-white/15 text-amber-soft"
                 : "bg-forest/10 text-forest",
             )}
           >
@@ -282,5 +282,90 @@ export function CheckList({
         </li>
       ))}
     </ul>
+  );
+}
+
+export function ScribbleUnderline({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span className={cn("relative inline-block", className)}>
+      <span className="relative z-10">{children}</span>
+      <svg
+        viewBox="0 0 220 14"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-copper/75"
+      >
+        <path
+          d="M2 9.5C52 3.5 148 2.5 218 8.5"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M18 12C76 7.5 152 7 204 10.5"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeOpacity="0.55"
+        />
+      </svg>
+    </span>
+  );
+}
+
+export function ScribbleQuoteBox({
+  quote,
+  author,
+  children,
+  className,
+}: {
+  quote: string;
+  author?: string;
+  children?: ReactNode;
+  className?: string;
+}) {
+  return (
+    <blockquote
+      className={cn(
+        "relative border-l-4 border-copper bg-sand/70 px-6 py-7 sm:px-8 sm:py-8",
+        className,
+      )}
+    >
+      <svg
+        viewBox="0 0 36 28"
+        fill="none"
+        aria-hidden="true"
+        className="mb-3 h-6 w-8 text-copper/80"
+      >
+        <path
+          d="M4 22C4 14 7.5 8.5 14 4M19 22C19 14 22.5 8.5 29 4"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <circle cx="9" cy="21" r="3" stroke="currentColor" strokeWidth="2" />
+        <circle cx="24" cy="21" r="3" stroke="currentColor" strokeWidth="2" />
+      </svg>
+      <p className="font-display text-2xl leading-snug text-forest sm:text-3xl">
+        „{quote}“
+      </p>
+      {children ? (
+        <div className="mt-4 text-sm leading-relaxed text-ink-soft sm:text-base">
+          {children}
+        </div>
+      ) : null}
+      {author ? (
+        <footer className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-copper-deep">
+          — {author}
+        </footer>
+      ) : null}
+    </blockquote>
   );
 }

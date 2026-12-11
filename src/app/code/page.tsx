@@ -137,7 +137,7 @@ export default function CodePage() {
       <Section className="bg-forest text-white">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-copper">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-soft">
               Mit und ohne KI
             </p>
             <h2 className="mt-3 font-display text-3xl sm:text-4xl">

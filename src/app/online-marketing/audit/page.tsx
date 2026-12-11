@@ -39,13 +39,13 @@ export default function OmAuditPage() {
     <>
       <Section className="pt-10 sm:pt-14">
         <Container>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-copper">
-            Einstieg · Online Marketing Audit
-          </p>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl leading-tight text-forest sm:text-5xl">
-            Wo steht ihr wirklich?
+          <h1 className="max-w-4xl font-display text-4xl leading-tight text-forest sm:text-5xl">
+            Online Marketing Audit
           </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">
+          <p className="mt-6 max-w-3xl text-lg font-bold text-forest">
+            Wo steht ihr wirklich?
+          </p>
+          <p className="mt-2 max-w-3xl text-lg leading-relaxed text-ink-soft">
             Bevor wir Strategien bauen, brauchen wir Fakten. Wir definieren euren
             Ist-Zustand und liefern einen kompakten Überblick: Wo steht ihr aktuell,
             welche Optionen bieten die höchsten Chancen und welche Ressourcen sind nötig.
@@ -55,7 +55,7 @@ export default function OmAuditPage() {
               Audit anfragen
             </Button>
             <Button href="/online-marketing/strategie" variant="outline" size="lg">
-              Lieber direkt Strategie?
+              Nutzerorientiertes Online Marketing
             </Button>
           </div>
 

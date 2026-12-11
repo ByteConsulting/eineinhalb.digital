@@ -85,7 +85,7 @@ export const mainNav: NavItem[] = [
         title: "Online Marketing",
         items: [
           {
-            label: "OM Strategie / Fundament",
+            label: "Nutzerorientiertes Online Marketing",
             href: "/online-marketing/strategie",
             description: "Vom Status Quo zur 12-Monate-Roadmap",
           },
@@ -124,7 +124,7 @@ export const mainNav: NavItem[] = [
         description: "Beratung & Strategie-Cluster",
       },
       {
-        label: "OM Strategie / Fundament",
+        label: "Nutzerorientiertes Online Marketing",
         href: "/online-marketing/strategie",
         description: "Vom Status Quo zur Roadmap",
       },

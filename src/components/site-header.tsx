@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { mainNav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
-  const detailsRef = useRef<HTMLDetailsElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -19,31 +19,21 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const details = detailsRef.current;
-    if (!details) return;
-
-    const syncOverflow = () => {
-      document.body.style.overflow = details.open ? "hidden" : "";
-    };
-    const onToggle = () => syncOverflow();
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && details.open) {
-        details.open = false;
-        syncOverflow();
+      if (event.key === "Escape" && mobileOpen) {
+        setMobileOpen(false);
       }
     };
-
-    details.addEventListener("toggle", onToggle);
     window.addEventListener("keydown", onKey);
     return () => {
-      details.removeEventListener("toggle", onToggle);
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, []);
+  }, [mobileOpen]);
 
   const closeMenu = () => {
-    if (detailsRef.current) detailsRef.current.open = false;
+    setMobileOpen(false);
     document.body.style.overflow = "";
   };
 
@@ -149,64 +139,135 @@ export function SiteHeader() {
             Erstgespräch
           </Button>
         </div>
+      </div>
 
-        <details ref={detailsRef} className="group relative lg:hidden">
-          <summary
-            className="flex h-11 w-11 list-none cursor-pointer items-center justify-center border border-line bg-cream text-forest marker:content-none [&::-webkit-details-marker]:hidden"
-            aria-label="Menü"
-          >
-            <span className="relative block h-3.5 w-5" aria-hidden>
-              <span className="absolute left-0 top-0 h-0.5 w-5 bg-forest transition group-open:top-1.5 group-open:rotate-45" />
-              <span className="absolute left-0 top-1.5 h-0.5 w-5 bg-forest transition group-open:opacity-0" />
-              <span className="absolute left-0 top-3 h-0.5 w-5 bg-forest transition group-open:top-1.5 group-open:-rotate-45" />
-            </span>
-          </summary>
-
-          <div className="absolute right-0 top-[calc(100%+0.75rem)] z-50 w-[min(100vw-2rem,22rem)] border border-line bg-cream p-4 shadow-[0_24px_50px_-28px_rgba(37,65,48,0.45)]">
-            <nav className="flex flex-col" aria-label="Mobile Navigation">
-              {mainNav.map((item) => (
-                <div
-                  key={item.label}
-                  className="border-b border-line/70 py-2 last:border-none"
+      {/* App-style Bottom Mobile Navigation */}
+      {mobileOpen ? (
+        <div
+          className="fixed inset-x-0 bottom-16 top-16 z-40 overflow-y-auto border-t border-line bg-cream/95 p-5 backdrop-blur-md lg:hidden"
+          role="dialog"
+          aria-label="Mobile Navigation"
+        >
+          <nav className="flex flex-col pb-4" aria-label="Mobile Navigation">
+            {mainNav.map((item) => (
+              <div
+                key={item.label}
+                className="border-b border-line/70 py-2.5 last:border-none"
+              >
+                <Link
+                  href={item.href}
+                  className="block py-1.5 text-base font-semibold text-forest"
+                  onClick={closeMenu}
                 >
-                  <Link
-                    href={item.href}
-                    className="block py-2 text-base font-semibold text-forest"
-                    onClick={closeMenu}
-                  >
-                    {item.label}
-                  </Link>
-                  {item.clusters ? (
-                    <div className="space-y-2 pb-1">
-                      {item.clusters.map((cluster, idx) => (
-                        <div key={idx} className="pl-3">
-                          {cluster.title ? (
-                            <p className="pt-1 text-[11px] font-bold uppercase tracking-wider text-copper">
-                              {cluster.title}
-                            </p>
-                          ) : null}
-                          {cluster.items.map((sub) => (
-                            <Link
-                              key={sub.href + sub.label}
-                              href={sub.href}
-                              className="block py-1 text-sm text-ink-soft hover:text-forest"
-                              onClick={closeMenu}
-                            >
-                              {sub.label}
-                            </Link>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              ))}
-              <Button href="/kontakt" className="mt-3 w-full" onClick={closeMenu}>
-                Erstgespräch buchen
-              </Button>
-            </nav>
-          </div>
-        </details>
+                  {item.label}
+                </Link>
+                {item.clusters ? (
+                  <div className="space-y-2 pb-1">
+                    {item.clusters.map((cluster, idx) => (
+                      <div key={idx} className="pl-3">
+                        {cluster.title ? (
+                          <p className="pt-1 text-[11px] font-bold uppercase tracking-wider text-copper-deep">
+                            {cluster.title}
+                          </p>
+                        ) : null}
+                        {cluster.items.map((sub) => (
+                          <Link
+                            key={sub.href + sub.label}
+                            href={sub.href}
+                            className="block py-1 text-sm text-ink-soft hover:text-forest"
+                            onClick={closeMenu}
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ))}
+            <Button href="/kontakt" className="mt-4 w-full" onClick={closeMenu}>
+              Erstgespräch buchen
+            </Button>
+          </nav>
+        </div>
+      ) : null}
+
+      <div className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-cream/95 backdrop-blur-md lg:hidden">
+        <div className="mx-auto grid h-16 max-w-md grid-cols-3 items-center px-4">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-forest transition hover:text-copper-deep"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+            </svg>
+            <span>Start</span>
+          </Link>
+
+          <Link
+            href="/kontakt"
+            onClick={closeMenu}
+            className="flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-forest transition hover:text-copper-deep"
+            aria-label="Kontakt"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>Kontakt</span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
+            className="flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-forest transition hover:text-copper-deep"
+          >
+            <span className="relative block h-5 w-5" aria-hidden="true">
+              <span
+                className={cn(
+                  "absolute left-0 h-0.5 w-5 bg-current transition-all",
+                  mobileOpen ? "top-2.5 rotate-45" : "top-1",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 top-2.5 h-0.5 w-5 bg-current transition-opacity",
+                  mobileOpen ? "opacity-0" : "opacity-100",
+                )}
+              />
+              <span
+                className={cn(
+                  "absolute left-0 h-0.5 w-5 bg-current transition-all",
+                  mobileOpen ? "top-2.5 -rotate-45" : "top-4",
+                )}
+              />
+            </span>
+            <span>Menü</span>
+          </button>
+        </div>
       </div>
     </header>
   );

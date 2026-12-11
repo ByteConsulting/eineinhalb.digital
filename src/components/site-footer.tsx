@@ -13,7 +13,7 @@ const footerColumns = [
   {
     title: "Leistungen",
     links: [
-      { href: "/online-marketing/strategie", label: "Online Marketing Strategie" },
+      { href: "/online-marketing/strategie", label: "Nutzerorientiertes Online Marketing" },
       { href: "/online-marketing/seo-geo-content", label: "SEO/GEO & Content" },
       { href: "/online-marketing/relaunch", label: "Relaunch Beratung" },
       { href: "/code", label: "Code & Automatisierung" },
