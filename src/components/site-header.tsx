@@ -111,11 +111,16 @@ export function SiteHeader() {
                       <div className="flex flex-col justify-between border-l border-line bg-sand/60 p-5">
                         <div>
                           <p className="text-xs font-semibold uppercase tracking-wider text-forest">
-                            Fokus & Sparring
+                            {item.megaSubtitle ?? "Fokus & Sparring"}
                           </p>
                           <p className="mt-2 text-xs leading-relaxed text-ink-soft">
                             {item.megaDescription}
                           </p>
+                          {item.megaBadge ? (
+                            <p className="mt-3 inline-block rounded bg-forest/10 px-2.5 py-1 text-[11px] font-semibold text-forest">
+                              {item.megaBadge}
+                            </p>
+                          ) : null}
                         </div>
                         <div className="mt-4 pt-3 border-t border-line/60">
                           <Link

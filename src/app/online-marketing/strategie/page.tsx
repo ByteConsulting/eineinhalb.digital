@@ -1,14 +1,17 @@
+import { ContactTriggerButton } from "@/components/contact-modal";
 import {
   Container,
   CtaBand,
-  PriceCard,
   ScribbleUnderline,
   Section,
   SectionHeading,
 } from "@/components/sections";
 import { StrategieDetails } from "@/components/strategie-details";
+import {
+  SetupSelfCheck,
+  StrategieTimeline,
+} from "@/components/strategie-interactive";
 import { Button } from "@/components/ui/button";
-import { packages, processSteps, pricing } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -16,25 +19,6 @@ export const metadata: Metadata = {
   description:
     "Unabhängiges Online Marketing: Audit, Potenziale, Roadmap und Begleitung – ohne Agentur-Upselling.",
 };
-
-const setupQuestions = [
-  {
-    q: "Habt ihr einen klaren Marketing-Fahrplan für mind. 12 Monate?",
-    a: "Der Redaktionsplan für Instagram zählt nicht.",
-  },
-  {
-    q: "Werden Entscheidungen ausschließlich auf Datenbasis getroffen?",
-    a: "Die Meinung der Kollegen ist keine Datenbasis.",
-  },
-  {
-    q: "Sind Reporting und Optimierung fester Bestandteil?",
-    a: "Ein neuer News-Beitrag ist kein Optimierungsprozess.",
-  },
-  {
-    q: "Kennt ihr Nutzerzahlen und Quellen eurer Website?",
-    a: "Na, komm schon :-)",
-  },
-];
 
 const benefits = [
   {
@@ -118,18 +102,7 @@ export default function StrategiePage() {
 
       <Section>
         <Container>
-          <SectionHeading title="Ein paar Fragen an euer aktuelles Setup:" />
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {setupQuestions.map((item) => (
-              <div
-                key={item.q}
-                className="card-lift rounded-2xl border border-line bg-paper p-5"
-              >
-                <p className="font-semibold text-forest">{item.q}</p>
-                <p className="mt-2 text-sm text-ink-soft">{item.a}</p>
-              </div>
-            ))}
-          </div>
+          <SetupSelfCheck />
 
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8">
@@ -175,25 +148,7 @@ export default function StrategiePage() {
 
       <Section className="bg-forest text-white">
         <Container>
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-amber-soft">
-              Unser Fahrplan
-            </p>
-            <h2 className="mt-3 font-display text-3xl leading-tight text-white sm:text-4xl">
-              Schritt für Schritt zum erfolgreichen Marketing
-            </h2>
-          </div>
-          <ol className="mt-10 space-y-6">
-            {processSteps.map((step) => (
-              <li
-                key={step.title}
-                className="border-t border-white/15 pt-6"
-              >
-                <h3 className="text-xl font-semibold text-amber-soft">{step.title}</h3>
-                <p className="mt-2 leading-relaxed text-white/85">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <StrategieTimeline />
         </Container>
       </Section>
 
@@ -203,10 +158,85 @@ export default function StrategiePage() {
         </Container>
       </Section>
 
-      <Section className="bg-sand/40">
+      <Section id="preise" className="bg-sand/40">
+        <Container>
+          <SectionHeading
+            eyebrow="Investition"
+            eyebrowVariant="tag"
+            title="Nutzerorientiertes Online Marketing"
+          />
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-2xl border border-forest bg-forest p-6 text-white sm:p-8">
+              <p className="text-sm leading-relaxed text-white/85">
+                Audit, Strategie und Begleitung für euer Online Marketing. Die
+                Mindestlaufzeit beträgt 6 Monate, für echte Wirkung empfehlen wir
+                12 Monate.
+              </p>
+              <p className="mt-6">
+                <span className="font-display text-4xl tracking-tight">
+                  1.990 €
+                </span>
+                <span className="ml-2 text-sm text-white/75">
+                  pro Monat, zzgl. MwSt.
+                </span>
+              </p>
+              <ul className="mt-6 grid gap-2.5 text-sm text-white/85 sm:grid-cols-2">
+                {[
+                  "Status Quo / Audit (Website, Social, Technik, Tracking)",
+                  "Potenziale: Kanäle, Keywords, Wettbewerb, Nachfrage",
+                  "Customer Journey & Kanal-Empfehlungen",
+                  "Funnel und Marketing-Trigger Analyse",
+                  "Roadmap mit konkreten Handlungen & Ressourcen",
+                  "Sparring & Beratung über die gesamte Laufzeit",
+                ].map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="text-amber-soft" aria-hidden="true">
+                      ▸
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <ContactTriggerButton
+                  preset="om"
+                  className="bg-amber text-forest-deep hover:bg-amber-soft"
+                  size="lg"
+                >
+                  Online Marketing aufräumen! →
+                </ContactTriggerButton>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-6 sm:p-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-copper-deep">
+                  Laufzeit
+                </p>
+                <h3 className="mt-2 font-display text-2xl text-forest">
+                  Warum 6 bis 12 Monate?
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+                  In den ersten beiden Monaten entstehen Audit und Strategie. Ab
+                  dem 3. Monat setzt euer Team die Roadmap um, und wir begleiten
+                  euch dabei. Mit 12 Monaten bleibt mehr Zeit, Maßnahmen zu
+                  testen, zu messen und zu verbessern.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button href="#fahrplan" variant="outline" size="sm">
+                  Zum Fahrplan ↑
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
         <Container>
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-copper">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-copper-deep">
               Über uns
             </p>
             <h2 className="mt-3 font-display text-3xl text-forest sm:text-4xl">
@@ -215,28 +245,9 @@ export default function StrategiePage() {
             <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
               Nach 15 Jahren Online Marketing und über 15 Jahren Softwareentwicklung
               wissen wir, warum Projekte scheitern, wie Budgets verbrannt werden –
-              und wie man es richtig macht. Du bekommst von uns ungefilterte
+              und wie man es richtig macht. Ihr bekommt von uns ungefilterte
               Empfehlungen, echte Insights und strategisches Sparring auf Augenhöhe.
             </p>
-          </div>
-        </Container>
-      </Section>
-
-      <Section id="preise">
-        <Container>
-          <SectionHeading
-            eyebrow="Investment"
-            title="Deine Investition in Klarheit"
-            lead={`Online Marketing ist kein Schalter. Orientierung: ab ${pricing.fundament.priceFrom.toLocaleString("de-DE")} €/Monat bei mind. 3 Monaten – oder zuerst das einmalige Fundament-Audit.`}
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {packages.map((pkg, index) => (
-              <PriceCard key={pkg.name} {...pkg} featured={index === 1} />
-            ))}
-          </div>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <PriceCard {...pricing.sparring} />
-            <PriceCard {...pricing.workshop} href="/workshops" />
           </div>
         </Container>
       </Section>
@@ -283,10 +294,13 @@ export default function StrategiePage() {
       </Section>
 
       <CtaBand
-        title="Lass uns dein Online Marketing gemeinsam aufräumen."
-        signoff={"Ich freu mich von dir zu hören!\nTorben"}
-        primaryLabel="Erstgespräch vereinbaren"
-      />
+        title="Lasst uns euer Online Marketing gemeinsam aufräumen."
+        signoff={"Ich freu mich, von euch zu hören!\nTorben"}
+      >
+        <ContactTriggerButton preset="om" size="lg">
+          Online Marketing mit Torben aufräumen →
+        </ContactTriggerButton>
+      </CtaBand>
     </>
   );
 }

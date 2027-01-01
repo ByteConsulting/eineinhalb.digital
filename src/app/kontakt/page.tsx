@@ -17,11 +17,11 @@ export default function ContactPage() {
             Kontakt
           </p>
           <h1 className="mt-4 font-display text-4xl leading-tight text-forest sm:text-5xl">
-            Lass uns den Blindflug beenden
+            Lasst uns den Blindflug beenden
           </h1>
           <p className="mt-6 text-lg text-ink-soft">
-            Kurz beschreiben, wo der Schuh drückt – wir melden uns mit einem
-            Terminvorschlag fürs Erstgespräch.
+            Sagt uns, wie wir euch erreichen. Wir melden uns mit einem
+            Terminvorschlag für euer kostenloses Erstgespräch.
           </p>
           <div className="mt-8 space-y-2 text-sm text-ink-soft">
             <p>
@@ -30,7 +30,7 @@ export default function ContactPage() {
                 {site.email}
               </a>
             </p>
-            <p>Antwort in der Regel innerhalb von 1–2 Werktagen.</p>
+            <p>✓ Wir antworten innerhalb von 24 Stunden.</p>
           </div>
         </div>
 

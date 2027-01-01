@@ -6,25 +6,33 @@ const footerColumns = [
   {
     title: "Einstiege",
     links: [
-      { href: "/online-marketing/audit", label: "OM Audit" },
-      { href: "/online-marketing/seo-audit", label: "SEO/GEO Audit" },
-    ],
-  },
-  {
-    title: "Leistungen",
-    links: [
-      { href: "/online-marketing/strategie", label: "Nutzerorientiertes Online Marketing" },
-      { href: "/online-marketing/seo-geo-content", label: "SEO/GEO & Content" },
-      { href: "/online-marketing/relaunch", label: "Relaunch Beratung" },
+      { href: "/online-marketing/audit", label: "Online Marketing Audit" },
+      { href: "/online-marketing/seo-audit", label: "SEO/GEO & Content Audit" },
       { href: "/code", label: "Code & Automatisierung" },
     ],
   },
   {
-    title: "Kontakt & Info",
+    title: "Betreuung Online Marketing",
     links: [
+      { href: "/online-marketing/strategie", label: "Nutzerorientiertes Online Marketing" },
+      { href: "/online-marketing/seo-geo-content", label: "SEO/GEO & Content" },
+      { href: "/online-marketing/relaunch", label: "Website-Relaunch" },
+    ],
+  },
+  {
+    title: "Betreuung Code & Entwicklung",
+    links: [
+      { href: "/code", label: "Websites & Frontend" },
+      { href: "/code", label: "Schnittstellen & Automatisierung" },
+    ],
+  },
+  {
+    title: "Weiteres & Kontakt",
+    links: [
+      { href: "/workshops", label: "Workshops" },
+      { href: "/newsletter/geo", label: "GEO-Kurs Newsletter" },
       { href: "/kontakt", label: "Kontakt" },
       { href: "/ueber-uns", label: "Über uns" },
-      { href: "/newsletter/geo", label: "GEO-Kurs Newsletter" },
       { href: "/impressum", label: "Impressum" },
       { href: "/datenschutz", label: "Datenschutz" },
     ],
@@ -51,7 +59,7 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
           {footerColumns.map((col) => (
             <div key={col.title}>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper">

@@ -1,4 +1,9 @@
 import {
+  CheckpointsExplorer,
+  type CheckpointItem,
+} from "@/components/audit-explorer";
+import { ContactTriggerButton } from "@/components/contact-modal";
+import {
   Container,
   CtaBand,
   Section,
@@ -13,38 +18,62 @@ export const metadata: Metadata = {
     "Schmerzfrei zur neuen Website: Unabhängige Relaunch-Begleitung von Konzeption über Agentur-Auswahl bis Go-Live.",
 };
 
-const reasons = [
+const relaunchLevers: CheckpointItem[] = [
   {
-    title: "Objektive Agentur-Auswahl",
-    body: "Wir bewerten Pitches neutral und finden den Dienstleister, der fachlich wirklich abliefert – nicht den mit der besten Verkaufspräsentation.",
+    title: "Objektive Agenturauswahl",
+    focus:
+      "Wir bewerten Pitches neutral und finden den Dienstleister, der fachlich wirklich abliefert – nicht den mit der besten Verkaufspräsentation.",
+    result:
+      "Ein verlässlicher Umsetzungspartner, der zu Budget, Tech-Stack und Zielen passt.",
   },
   {
     title: "Wasserdichte Briefings",
-    body: "Wir schreiben technische und strategische Lastenhefte, die keinen Interpretationsspielraum lassen und teure Überraschungen vermeiden.",
+    focus:
+      "Wir schreiben technische und strategische Lastenhefte, die keinen Interpretationsspielraum lassen und teure Überraschungen vermeiden.",
+    result:
+      "Klare Leistungsbeschreibung ohne Scope Creep und versteckte Nachträge.",
   },
   {
     title: "Tech-Stack nach Bedarf, nicht nach Trend",
-    body: "Unabhängige Systemauswahl (CMS, Shop, Headless), die exakt zu euren internen Ressourcen passt, statt zu den Vorlieben der Agentur.",
+    focus:
+      "Wir wählen CMS, Shop oder Headless-System unabhängig aus. Das System passt zu euren internen Ressourcen und nicht zu den Vorlieben der Agentur.",
+    result:
+      "Eine wartbare Plattform, die euer Team im Alltag souverän bedienen kann.",
   },
   {
     title: "Nutzerzentrierte Informationsarchitektur",
-    body: "Wir bauen Navigation und URL-Strukturen nach echter Suchintention auf – nicht nach dem internen Organigramm eures Unternehmens.",
+    focus:
+      "Wir bauen Navigation und URL-Strukturen nach echter Suchintention auf und nicht nach dem Organigramm eures Unternehmens.",
+    result:
+      "Klare Seitenstruktur, die Besucher und Suchmaschinen sofort verstehen.",
   },
   {
     title: "Absicherung gegen Traffic-Verluste",
-    body: "Eine lückenlose SEO-Migrations-Strategie, damit eure Rankings und Umsätze nach dem Livegang nicht ins Bodenlose stürzen.",
+    focus:
+      "Wir planen die SEO-Migration lückenlos, damit eure Rankings und Umsätze nach dem Livegang nicht einbrechen.",
+    result:
+      "Geprüfte Redirect-Matrix, saubere Indexierung und geschützte Sichtbarkeit ab Tag 1.",
   },
   {
-    title: "Fokus auf Conversion statt Bauchgefühl",
-    body: 'Wir lenken die Diskussion weg von subjektiven Design-Geschmäckern ("schick") hin zu einer datengetriebenen Customer Journey.',
+    title: "Conversion statt Bauchgefühl",
+    focus:
+      "Wir lenken die Diskussion weg vom Designgeschmack und hin zu einer datengetriebenen Customer Journey.",
+    result:
+      "Seiten und Nutzerflüsse, die messbar auf Anfragen und Abschlüsse einzahlen.",
   },
   {
-    title: "Laufende Qualitätssicherung (QA)",
-    body: "Regelmäßiges Testing der Staging-Umgebung (Testsystem) auf SEO, Technik und UX, bevor Fehler final in den Code gegossen werden.",
+    title: "Laufende Qualitätssicherung",
+    focus:
+      "Wir testen die Staging-Umgebung (Testsystem) regelmäßig auf SEO, Technik und UX, bevor Fehler im finalen Code landen.",
+    result:
+      "Frühzeitige Fehlererkennung und saubere Abnahme statt Chaos kurz vor Livegang.",
   },
   {
     title: "Kontinuierlicher Prozess statt Projektende",
-    body: "Wir etablieren direkt ein Backlog für die Zeit nach dem Go-Live – denn ein Relaunch ist der Startpunkt für Optimierung, nicht das Ende.",
+    focus:
+      "Wir legen direkt ein Backlog für die Zeit nach dem Livegang an. Ein Relaunch ist der Startpunkt für Optimierung, nicht das Ende.",
+    result:
+      "Konkrete Roadmap für kontinuierliche Weiterentwicklung nach dem Launch.",
   },
 ];
 
@@ -93,9 +122,9 @@ export default function RelaunchPage() {
             Ziele erreicht werden.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/kontakt" size="lg">
-              Relaunch besprechen
-            </Button>
+            <ContactTriggerButton preset="rel" size="lg">
+              Relaunch ohne Schmerzen →
+            </ContactTriggerButton>
             <Button href="/code" variant="outline" size="lg">
               Umsetzung ansehen
             </Button>
@@ -140,28 +169,80 @@ export default function RelaunchPage() {
       <Section className="bg-sand/60">
         <Container>
           <SectionHeading
-            eyebrow="Warum Relaunch Begleitung?"
+            eyebrow="Warum Relaunch-Begleitung?"
+            eyebrowVariant="tag"
             title="Die 8 Hebel für einen erfolgreichen Livegang"
+            lead="Klickt auf einen Hebel, um mehr zu erfahren."
           />
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {reasons.map((item) => (
-              <div key={item.title} className="border-t border-line pt-5">
-                <h3 className="font-display text-xl text-forest">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft sm:text-base">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <CheckpointsExplorer
+            items={relaunchLevers}
+            itemLabel="Hebel"
+            actionLabel="Mehr erfahren"
+          />
         </Container>
       </Section>
 
       <Section>
         <Container>
           <SectionHeading
+            eyebrow="Euer Einstieg"
+            eyebrowVariant="tag"
+            title="Besser jetzt als Schadensbegrenzung danach"
+            lead="Wo ihr aktuell steht, ist zweitrangig. Wir steigen genau dort ein, wo ihr fachliche Rückendeckung braucht."
+          />
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {[
+              {
+                step: "1",
+                title: "Die Planung liegt noch komplett vor euch",
+                body: "Wir starten mit dem Status quo und euren Zielen.",
+                cta: "Einstieg ab Schritt 1 →",
+              },
+              {
+                step: "3",
+                title: "Ihr vergleicht ratlos drei Agenturangebote",
+                body: "Wir prüfen die Angebote auf fachliche Substanz und helfen euch bei der Auswahl.",
+                cta: "Einstieg ab Schritt 3 →",
+              },
+              {
+                step: "4",
+                title: "Das Projekt läuft bereits und hakt",
+                body: "Wir testen den Zwischenstand, decken Fehler auf und fordern Korrekturen ein.",
+                cta: "Einstieg ab Schritt 4 →",
+              },
+            ].map((card) => (
+              <div
+                key={card.step}
+                className="card-lift flex flex-col justify-between rounded-2xl border border-line bg-paper p-6"
+              >
+                <div>
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-forest text-xs font-bold text-white">
+                    {card.step}
+                  </span>
+                  <h3 className="mt-4 font-display text-xl text-forest">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                    {card.body}
+                  </p>
+                </div>
+                <div className="mt-5">
+                  <ContactTriggerButton preset="rel" variant="outline" size="sm">
+                    {card.cta}
+                  </ContactTriggerButton>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="bg-sand/40">
+        <Container>
+          <SectionHeading
             eyebrow="Unser Fahrplan"
+            eyebrowVariant="tag"
             title="Eure Relaunch-Begleitung Schritt für Schritt"
-            lead="Besser jetzt als Schadensbegrenzung danach? Wo ihr aktuell steht, ist zweitrangig: Ob ihr die Planung noch komplett vor euch habt, gerade ratlos drei Agentur-Angebote vergleicht oder das Projekt bereits läuft und hakt – wir steigen genau dort ein, wo ihr fachliche Rückendeckung braucht."
           />
           <ol className="mt-10 space-y-6">
             {relaunchSteps.map((step) => (
@@ -184,10 +265,62 @@ export default function RelaunchPage() {
         </Container>
       </Section>
 
+      <Section>
+        <Container>
+          <SectionHeading
+            eyebrow="Investition"
+            eyebrowVariant="tag"
+            title="Website-Relaunch Begleitung"
+          />
+          <div className="mt-8 rounded-2xl border border-forest bg-forest p-6 text-white sm:p-8">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+              <div>
+                <p className="text-sm leading-relaxed text-white/85">
+                  Fachliche Rückendeckung für euren Relaunch, von der Planung
+                  bis zum Livegang.
+                </p>
+                <p className="mt-5 font-display text-3xl sm:text-4xl">
+                  Preis auf Anfrage
+                </p>
+                <p className="mt-2 text-sm text-white/75">
+                  Der Aufwand hängt davon ab, wo ihr gerade steht und welche
+                  Unterstützung ihr braucht.
+                </p>
+                <div className="mt-6">
+                  <ContactTriggerButton
+                    preset="rel"
+                    className="bg-amber text-forest-deep hover:bg-amber-soft"
+                    size="lg"
+                  >
+                    Relaunch ohne Schmerzen →
+                  </ContactTriggerButton>
+                </div>
+              </div>
+              <ul className="space-y-2.5 text-sm text-white/85">
+                {[
+                  "Status quo: was bleibt und was wegkann",
+                  "Lastenheft: Seitenstruktur, Tech-Stack und SEO",
+                  "Agenturauswahl: Angebote und Pitches im Check",
+                  "Qualitätssicherung: Tests während der Entwicklung",
+                  "Livegang: Weiterleitungen, Tracking und Indexierung",
+                ].map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="text-amber-soft" aria-hidden="true">
+                      ▸
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       <Section className="bg-sand/40">
         <Container>
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-copper">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-copper-deep">
               Über uns
             </p>
             <h2 className="mt-3 font-display text-3xl text-forest sm:text-4xl">
@@ -196,7 +329,7 @@ export default function RelaunchPage() {
             <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
               Nach 15 Jahren Online Marketing und über 15 Jahren Softwareentwicklung
               wissen wir, warum Projekte scheitern, wie Budgets verbrannt werden –
-              und wie man es richtig macht. Du bekommst von uns ungefilterte
+              und wie man es richtig macht. Ihr bekommt von uns ungefilterte
               Empfehlungen, echte Insights und strategisches Sparring auf Augenhöhe.
             </p>
           </div>
@@ -205,11 +338,12 @@ export default function RelaunchPage() {
 
       <CtaBand
         title="Der Relaunch ohne Schmerzen und mit Ergebnissen."
-        signoff={"Ich freu mich von dir zu hören!\nTorben"}
-        primaryLabel="Erstgespräch vereinbaren"
-        secondaryHref="/code"
-        secondaryLabel="Umsetzung & Code"
-      />
+        signoff={"Ich freue mich, von euch zu hören!\nTorben"}
+      >
+        <ContactTriggerButton preset="rel" size="lg">
+          Relaunch mit Torben planen →
+        </ContactTriggerButton>
+      </CtaBand>
     </>
   );
 }

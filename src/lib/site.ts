@@ -23,7 +23,9 @@ export type NavItem = {
   label: string;
   href: string;
   megaTitle?: string;
+  megaSubtitle?: string;
   megaDescription?: string;
+  megaBadge?: string;
   clusters?: NavCluster[];
   children?: NavSubItem[];
 };
@@ -33,8 +35,10 @@ export const mainNav: NavItem[] = [
     label: "Einstiege",
     href: "/online-marketing/audit",
     megaTitle: "Einstiegsmöglichkeiten",
+    megaSubtitle: "Einmal Klarheit schaffen",
     megaDescription:
       "Schnelle Klarheit ohne langes Vorgeplänkel: Wir durchleuchten euren Status Quo, decken echte Hebel auf und liefern eine belastbare Datengrundlage.",
+    megaBadge: "Max. 3 Wochen bis zum fertigen Audit",
     clusters: [
       {
         items: [
@@ -75,15 +79,22 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "Leistungen",
+    label: "Betreuung",
     href: "/online-marketing",
-    megaTitle: "Unsere Leistungen",
+    megaTitle: "Online Marketing",
+    megaSubtitle: "Fundament legen, Erfolg aufbauen",
     megaDescription:
-      "Ganzheitliche Beratung und technische Umsetzung: Strategie, Sichtbarkeit und Schnittstellen – modular, datenbasiert und ohne Agentur-Overhead.",
+      "Langfristige Betreuung statt einzelner Maßnahmen: Wir analysieren tief, werten eure Daten laufend aus und schaffen so das Fundament, auf dem euer Erfolg Schritt für Schritt wächst.",
+    megaBadge: "6 bis 12 Monate Betreuung",
     clusters: [
       {
         title: "Online Marketing",
         items: [
+          {
+            label: "Alle Leistungen",
+            href: "/online-marketing",
+            description: "Überblick über Einstiege & Betreuung",
+          },
           {
             label: "Nutzerorientiertes Online Marketing",
             href: "/online-marketing/strategie",
@@ -146,8 +157,8 @@ export const mainNav: NavItem[] = [
     ],
   },
   { label: "Workshops", href: "/workshops" },
-  { label: "Newsletter", href: "/newsletter/geo" },
   { label: "Über uns", href: "/ueber-uns" },
+  { label: "Newsletter", href: "/newsletter/geo" },
 ];
 
 export const pricing = {
@@ -166,10 +177,10 @@ export const pricing = {
     ],
   },
   audit: {
-    name: "Audit / Fundament",
-    priceFrom: 1900,
+    name: "Online Marketing Audit",
+    priceFrom: 2299,
     unit: "einmalig",
-    duration: "ca. 1 Monat",
+    duration: "max. 3 Wochen",
     summary:
       "Kick-off, Rahmen, Audit, Potenziale und Customer Journey – Ergebnis gehört dir.",
     forWhom:
@@ -183,10 +194,10 @@ export const pricing = {
     ],
   },
   fundament: {
-    name: "Begleitung Fundament",
-    priceFrom: 2500,
+    name: "Nutzerorientiertes Online Marketing",
+    priceFrom: 1990,
     unit: "Monat",
-    duration: "mind. 3 Monate",
+    duration: "6 bis 12 Monate",
     summary:
       "Roadmap, Beratungspauschale und Begleitung bei der operativen Umsetzung.",
     forWhom:
@@ -220,9 +231,9 @@ export const pricing = {
   },
   seoAudit: {
     name: "SEO/GEO & Content Audit",
-    priceFrom: 1400,
+    priceFrom: 1899,
     unit: "einmalig",
-    duration: "2–3 Wochen",
+    duration: "max. 3 Wochen",
     summary:
       "Fokus-Audit auf organische Sichtbarkeit, Content und technische Gesundheit.",
     forWhom: "Wenn Ads teuer werden und organisch zu wenig kommt.",
@@ -234,10 +245,10 @@ export const pricing = {
     ],
   },
   seoSparring: {
-    name: "SEO/GEO Sparring",
-    priceFrom: 2200,
+    name: "SEO/GEO & Content",
+    priceFrom: 1599,
     unit: "Monat",
-    duration: "mind. 3 Monate",
+    duration: "6 bis 12 Monate",
     summary:
       "Website-Strategie, Briefings und Sparring – Umsetzung durch euer Team.",
     forWhom: "Marketingteams, die organisch nachhaltig wachsen wollen.",

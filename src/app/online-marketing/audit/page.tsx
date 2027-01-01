@@ -1,5 +1,11 @@
 import {
-  CheckList,
+  CheckpointsExplorer,
+  DocumentsExplorer,
+  type CheckpointItem,
+  type DocumentItem,
+} from "@/components/audit-explorer";
+import { ContactTriggerButton } from "@/components/contact-modal";
+import {
   Container,
   CtaBand,
   PriceCard,
@@ -34,6 +40,103 @@ const auditSteps = [
   },
 ];
 
+const auditCheckpoints: CheckpointItem[] = [
+  {
+    title: "Website & Content",
+    focus:
+      "Wir prüfen Struktur, Navigation, Botschaften, Seitenhierarchie und ob Inhalte wirklich auf eure Zielgruppe einzahlen.",
+    result:
+      "Konkrete Bewertung der Hauptseiten inkl. direkter Optimierungspotenziale für mehr Relevanz.",
+  },
+  {
+    title: "Customer Journey & Touchpoints",
+    focus:
+      "Wir untersuchen Einstiegspunkte, Übergänge zwischen Kanälen und typische Absprungstellen bis zur Anfrage oder zum Kauf.",
+    result:
+      "Übersicht aller Reibungspunkte entlang der Entscheidungsreise eurer Kundschaft.",
+  },
+  {
+    title: "Organische Sichtbarkeit (SEO/GEO) & Rankings",
+    focus:
+      "Wir analysieren Suchsichtbarkeit, Ranking-Verteilung, Indexierung sowie Präsenz in KI-Antwortsystemen.",
+    result:
+      "Klare Einordnung, wo organische Nachfrage heute verschenkt wird und welche Themen Potenzial haben.",
+  },
+  {
+    title: "Paid Media (Google Ads, Social Ads)",
+    focus:
+      "Wir prüfen Kampagnenstruktur, Ausrichtung, Anzeigenrelevanz, Zielseiten und das Verhältnis von Budget zu Ergebnis.",
+    result:
+      "Konkrete Einschätzung, wo Budget verbrannt wird und welche Kampagnen wirklich tragen.",
+  },
+  {
+    title: "Social Media & Google-Unternehmensprofil",
+    focus:
+      "Wir bewerten Kanalrolle, Aktivität, Profilqualität, lokale Sichtbarkeit und ob die Kanäle zum Geschäftsziel passen.",
+    result:
+      "Klare Empfehlung, welche Kanäle ihr ausbauen, umstellen oder weglassen solltet.",
+  },
+  {
+    title: "Newsletter-Setup",
+    focus:
+      "Wir checken Opt-in-Strecken, Listenlogik, Automations-Potenziale und die Einbindung in eure Gesamtstrategie.",
+    result:
+      "Praxisnahe Hinweise, wie E-Mail-Marketing vom Newsletter-Versand zum verlässlichen Kanal wird.",
+  },
+  {
+    title: "Bewertungsportale",
+    focus:
+      "Wir prüfen eure Sichtbarkeit und Wahrnehmung auf relevanten Bewertungsplattformen sowie den Umgang mit Feedback.",
+    result:
+      "Einordnung der Vertrauenssignale und konkrete Maßnahmen für ein besseres Reputations-Setup.",
+  },
+  {
+    title: "Wettbewerber-Benchmark",
+    focus:
+      "Wir vergleichen eure Positionierung, Sichtbarkeit und Kanalpräsenz mit euren wichtigsten Mitbewerbern.",
+    result:
+      "Transparenz darüber, wo Wettbewerber voraus sind und welche Lücken ihr besetzen könnt.",
+  },
+  {
+    title: "Technik & Tracking-Check",
+    focus:
+      "Wir kontrollieren Analytics, Tag Manager, Consent-Setup, Conversion-Tracking, Ladezeiten und technische Basis.",
+    result:
+      "Priorisierter Tech-Backlog, damit Entscheidungen künftig auf verlässlichen Daten basieren.",
+  },
+];
+
+const auditDocuments: DocumentItem[] = [
+  {
+    title: "Das Status-Quo Dossier",
+    subtitle: "Die ungeschönte Analyse aller Kanäle",
+    format: "PDF-Präsentation",
+    benefit:
+      "Vollständige Auswertung eures aktuellen Online Marketings über Website, SEO/GEO, Paid Media, Social, Newsletter und Tracking – klar strukturiert und ohne Agentur-Floskeln.",
+  },
+  {
+    title: "Die Potenzial Übersicht",
+    subtitle: "Die Auflistung der möglichen Kanäle",
+    format: "Strategie-Matrix",
+    benefit:
+      "Realistische Bewertung, welche Kanäle und Maßnahmen für euer Geschäftsmodell den größten Hebel bieten und welche Ressourcen dafür nötig sind.",
+  },
+  {
+    title: "Der Tech-Backlog",
+    subtitle: "Die konkrete Fehlerliste für die IT/Entwickler",
+    format: "Priorisierte Checkliste",
+    benefit:
+      "Direkt umsetzbare Aufgabenliste zu Tracking, Ladezeiten, Indexierung und Technik – so formuliert, dass Entwickler sofort loslegen können.",
+  },
+  {
+    title: "Das Management Summary",
+    subtitle: "Der One-Pager für die Chefetage",
+    format: "One-Pager PDF",
+    benefit:
+      "Kompakte Zusammenfassung der wichtigsten Erkenntnisse, Prioritäten und nächsten Schritte für Geschäftsführung und Stakeholder.",
+  },
+];
+
 export default function OmAuditPage() {
   return (
     <>
@@ -51,9 +154,9 @@ export default function OmAuditPage() {
             welche Optionen bieten die höchsten Chancen und welche Ressourcen sind nötig.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/kontakt" size="lg">
-              Audit anfragen
-            </Button>
+            <ContactTriggerButton preset="audit" size="lg">
+              Audit buchen →
+            </ContactTriggerButton>
             <Button href="/online-marketing/strategie" variant="outline" size="lg">
               Nutzerorientiertes Online Marketing
             </Button>
@@ -73,36 +176,22 @@ export default function OmAuditPage() {
       </Section>
 
       <Section className="bg-sand/60">
-        <Container className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading title="Was wir prüfen:" />
-            <div className="mt-6">
-              <CheckList
-                items={[
-                  "Website, Content & Customer Journey",
-                  "Organische Sichtbarkeit (SEO/GEO) & Rankings",
-                  "Paid Media (Google Ads, Social Ads)",
-                  "Social Media & Google-Unternehmensprofil",
-                  "Newsletter-Setup",
-                  "Bewertungsportale",
-                  "Wettbewerber-Benchmark",
-                  "Technik & Tracking-Check",
-                ]}
-              />
-            </div>
-          </div>
-          <div>
-            <SectionHeading title="Was du im Detail bekommst" />
-            <div className="mt-6">
-              <CheckList
-                items={[
-                  "Das Status-Quo Dossier (Die ungeschönte Analyse aller Kanäle)",
-                  "Die Potenzial Übersicht (Die Auflistung der möglichen Kanäle)",
-                  "Der Tech-Backlog (Die konkrete Fehlerliste für die IT/Entwickler)",
-                  "Das Management Summary (Der One-Pager für die Chefetage)",
-                ]}
-              />
-            </div>
+        <Container>
+          <SectionHeading
+            eyebrow="Prüfumfang"
+            eyebrowVariant="tag"
+            title="Was wir prüfen:"
+            lead="Klickt auf einen Prüfpunkt, um zu sehen, welche Daten und Schwachstellen wir konkret untersuchen."
+          />
+          <CheckpointsExplorer items={auditCheckpoints} itemLabel="Prüfpunkt" />
+
+          <div className="mt-16">
+            <SectionHeading
+              eyebrow="Ergebnisse"
+              eyebrowVariant="tag"
+              title="Was ihr im Detail bekommt"
+            />
+            <DocumentsExplorer items={auditDocuments} />
           </div>
         </Container>
       </Section>
@@ -144,8 +233,11 @@ export default function OmAuditPage() {
         title="Vor dem Audit kurz sprechen?"
         lead="Wir klären in 30 Minuten, wie eine Zusammenarbeit aussehen kann."
         signoff={"Ich freu mich!\nTorben"}
-        primaryLabel="Erstgespräch vereinbaren"
-      />
+      >
+        <ContactTriggerButton preset="audit" size="lg">
+          Audit mit Torben starten →
+        </ContactTriggerButton>
+      </CtaBand>
     </>
   );
 }

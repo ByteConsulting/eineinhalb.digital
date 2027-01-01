@@ -1,16 +1,17 @@
 import { BrandGeometry } from "@/components/brand-geometry";
 import { BrandLogo } from "@/components/brand-logo";
+import { ContactTriggerButton } from "@/components/contact-modal";
 import {
   CheckList,
   Container,
   CtaBand,
-  LinkTile,
-  PriceCard,
+  ScribbleQuoteBox,
+  ScribbleUnderline,
   Section,
   SectionHeading,
 } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { packages, painHooks, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -27,25 +28,24 @@ export default function HomePage() {
         </div>
 
         <Container className="relative flex flex-col justify-center pb-12 pt-8 sm:pb-16 sm:pt-12 lg:pb-20 lg:pt-14">
-          <div className="max-w-xl">
+          <div className="max-w-2xl">
             <div className="reveal">
               <BrandLogo href={null} size="hero" priority />
             </div>
 
-            <h1 className="reveal reveal-delay-1 mt-8 font-display text-[clamp(2.25rem,6vw,3.75rem)] leading-[1.02] text-forest text-balance">
-              {site.claim}
+            <h1 className="reveal reveal-delay-1 mt-8 font-display text-[clamp(2.2rem,5.5vw,3.6rem)] leading-[1.06] text-forest text-balance">
+              Digitale <ScribbleUnderline>Klarheit</ScribbleUnderline> für euer
+              Unternehmen.
             </h1>
 
             <p className="reveal reveal-delay-2 mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-              Ganzheitliche digitale Beratung: Du bekommst 15 Jahre Online
-              Marketing Leidenschaft und über 15 Jahre moderne
-              Software-Architektur Nerd-Skills. Wir sind Daniel und Torben.
+              Online Marketing und moderne Software-Architektur für echten Impact.
             </p>
 
             <div className="reveal reveal-delay-3 mt-8 flex flex-wrap gap-3">
-              <Button href="/kontakt" size="lg">
-                Kostenloses Erstgespräch
-              </Button>
+              <ContactTriggerButton preset="default" size="lg">
+                Kostenloses Erstgespräch →
+              </ContactTriggerButton>
               <Button href="/online-marketing/audit" variant="outline" size="lg">
                 Zum OM Audit
               </Button>
@@ -60,82 +60,109 @@ export default function HomePage() {
         <div className="h-1 origin-left bg-copper draw-line" />
       </section>
 
-      <Section>
+      <Section className="bg-sand/50">
         <Container>
           <SectionHeading
-            eyebrow="Kommt dir das bekannt vor?"
-            title="Wenn Online Marketing sich anfühlt wie Blindflug"
+            eyebrow="Zwei klare Wege"
+            eyebrowVariant="tag"
+            title="Wie wir euch unterstützen"
           />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {painHooks.slice(0, 4).map((pain, i) => (
-              <blockquote
-                key={pain}
-                className="border-l-[3px] border-copper pl-5 text-base leading-relaxed text-ink-soft"
-                style={{ animationDelay: `${0.05 * i}s` }}
-              >
-                „{pain}“
-              </blockquote>
-            ))}
-          </div>
-          <div className="mt-10 rounded-2xl border border-line bg-paper p-6 sm:p-8">
-            <p className="text-base leading-relaxed text-ink-soft sm:text-lg">
-              Erfolgreiches Online Marketing ist nicht der LinkedIn-Post oder das
-              grüne SEO-Häkchen. Einzelne Maßnahmen erzielen keine Wirkung, nur
-              das geplante Zusammenspiel bringt Erfolg. Wenn sich Online Marketing
-              anfühlt wie Blindflug, dann fehlt die Klarheit.
-            </p>
-            <div className="mt-6">
-              <Button href="/kontakt" size="lg">
-                Jetzt den Blindflug beenden!
-              </Button>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="card-lift flex flex-col justify-between rounded-2xl border border-line bg-paper p-6 sm:p-8">
+              <div>
+                <h3 className="font-display text-2xl text-forest">
+                  Nutzerorientiertes Online Marketing
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+                  Wir übersetzen Ziele in klare Roadmaps, mit strategischem
+                  Fundament für mehr Wirkung und bauen das nötige Know-how direkt
+                  in eurer Abteilung auf.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button href="/online-marketing/strategie" size="md">
+                  Online Marketing aufräumen! →
+                </Button>
+              </div>
+            </div>
+
+            <div className="card-lift flex flex-col justify-between rounded-2xl border border-line bg-paper p-6 sm:p-8">
+              <div>
+                <h3 className="font-display text-2xl text-forest">
+                  Software Architektur
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+                  Euer Sparringspartner für komplexe IT-Herausforderungen,
+                  Software-Konzepte und reibungslose Schnittstellen.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button href="/code" variant="outline" size="md">
+                  Software Konzepte upgraden! →
+                </Button>
+              </div>
             </div>
           </div>
         </Container>
       </Section>
 
-      <Section className="bg-sand/70">
+      <Section>
         <Container>
           <SectionHeading
-            eyebrow="Zwei klare Wege"
-            title="Online Marketing oder Software Architektur"
-            lead="Je nachdem, wo ihr steht – wir holen euch genau dort ab."
+            eyebrow="Ausgangslage"
+            eyebrowVariant="tag"
+            title="Kommt euch das bekannt vor?"
           />
-          <div className="mt-10">
-            <LinkTile
-              href="/online-marketing"
-              title="Nutzerorientiertes Online Marketing"
-              description="Wir übersetzen Ziele in klare Roadmaps und bauen das nötige Know-how direkt in deiner Abteilung auf. Website, SEO, Content, Social Media, Conversion Rate Optimierung"
-            />
-            <LinkTile
-              href="/code"
-              title="Software Architektur"
-              description="Dein Sparringspartner für komplexe IT-Herausforderungen, Software-Konzepte und reibungslose Schnittstellen."
-            />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              "Euer Marketing ist mehr kurzfristig als langfristig, strategisch.",
+              "Die Website ist schon alt, Zeit für einen Relaunch.",
+              "Social Media funktioniert bei uns nicht.",
+            ].map((pain) => (
+              <div
+                key={pain}
+                className="card-lift rounded-2xl border border-line bg-paper p-6"
+              >
+                <span className="text-copper-deep" aria-hidden="true">
+                  ▸
+                </span>
+                <p className="mt-2 font-display text-lg leading-snug text-forest">
+                  „{pain}“
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-line bg-sand/70 p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-copper-deep">
+              Infobox
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-ink-soft sm:text-lg">
+              Erfolgreiches Online Marketing ist nicht der LinkedIn-Post oder das
+              grüne SEO-Häkchen. Einzelne Maßnahmen erzielen keine Wirkung, nur
+              das geplante Zusammenspiel bringt Erfolg.
+            </p>
+            <p className="mt-3 font-semibold text-forest">
+              Wenn sich Online Marketing anfühlt wie Blindflug, dann fehlt die
+              Klarheit.
+            </p>
           </div>
         </Container>
       </Section>
 
-      <Section>
+      <Section className="bg-sand/40">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
-            <SectionHeading
-              eyebrow="Investment"
-              title="Du bekommst"
-              lead="Finale Pakete hängen von Scope und Ressourcen ab. Die Zahlen unten sind realistische Orientierungen für den Soft-Launch."
-            />
-            <CheckList
-              items={[
-                "Ungeschönte Beratung und konkrete Maßnahmen",
-                "Keine Upselling-Agenda oder Agentur im Hintergrund",
-                "Expertise und Know-How Inhouse aufbauen",
-              ]}
-            />
-          </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {packages.map((pkg, index) => (
-              <PriceCard key={pkg.name} {...pkg} featured={index === 1} />
-            ))}
-          </div>
+          <ScribbleQuoteBox quote="Seid ihr bereit für tiefe Analysen, neue Prozesse und andere Blickwinkel?">
+            <p>
+              Keine Low Hanging Fruits, Quick Wins und asap, sondern eine
+              strategische Grundlage und langfristige Erfolge.
+            </p>
+            <div className="mt-6">
+              <ContactTriggerButton preset="default" size="md">
+                Kostenloses Erstgespräch →
+              </ContactTriggerButton>
+            </div>
+          </ScribbleQuoteBox>
         </Container>
       </Section>
 
@@ -147,19 +174,20 @@ export default function HomePage() {
                 Für wen
               </p>
               <h2 className="mt-3 font-display text-3xl sm:text-4xl">
-                Wenn du endlich einen klaren Plan für echte Ergebnisse willst
+                Für wen wir arbeiten
               </h2>
-              <div className="mt-4 space-y-2 text-white/80">
-                <p>Wenn du Marketing nicht als Side-Quest betrachtest</p>
-                <p>Wenn du Entscheidungen datenbasierter treffen willst</p>
+              <div className="mt-5 space-y-2.5 text-white/85">
+                <p>Wenn ihr endlich einen klaren Plan für echte Ergebnisse wollt.</p>
+                <p>Wenn ihr Marketing nicht als Side-Quest betrachtet.</p>
+                <p>Wenn ihr Entscheidungen datenbasierter treffen wollt.</p>
               </div>
             </div>
             <CheckList
               tone="light"
               items={[
-                "Du bist Marketingleitung, CMO oder Online Marketing Manager",
-                "Du hast den Wunsch nach Input, Impulsen und Skill-Erweiterung",
-                "Du suchst nicht nach Full-Service, du brauchst gezielten Deep Dive",
+                "Ihr seid Marketingleitung, CMO oder Online Marketing Manager.",
+                "Ihr habt den Wunsch nach Input, Impulsen und Skill-Erweiterung.",
+                "Ihr sucht nicht nach Full-Service, ihr braucht gezielten Deep Dive.",
               ]}
             />
           </div>
@@ -167,27 +195,38 @@ export default function HomePage() {
       </Section>
 
       <CtaBand
-        title="Lass uns den Blindflug beenden"
+        title="Lasst uns den Blindflug beenden"
         lead="Kostenloses Erstgespräch – wir schauen uns eure Situation an und sagen klar, welche Schritte angegangen werden müssen."
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-line bg-white/70 p-4">
-            <p className="text-sm font-semibold text-forest">
-              Du brauchst Online Marketing Beratung?
+          <div className="rounded-xl border border-line bg-white/75 p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper-deep">
+              Torben
             </p>
-            <p className="mt-1 text-sm text-ink-soft">Melde dich bei Torben</p>
-            <Button href="/kontakt" className="mt-3 w-full" size="sm">
-              Torben kontaktieren
-            </Button>
+            <p className="mt-1 text-base font-semibold text-forest">
+              Ihr braucht Online Marketing Beratung?
+            </p>
+            <p className="mt-1 text-sm text-ink-soft">Meldet euch bei Torben.</p>
+            <ContactTriggerButton preset="torben" className="mt-4 w-full" size="sm">
+              Online Marketing mit Torben aufräumen →
+            </ContactTriggerButton>
           </div>
-          <div className="rounded-xl border border-line bg-white/70 p-4">
-            <p className="text-sm font-semibold text-forest">
-              Du brauchst Beratung für Software?
+          <div className="rounded-xl border border-line bg-white/75 p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper-deep">
+              Daniel
             </p>
-            <p className="mt-1 text-sm text-ink-soft">Melde dich bei Daniel</p>
-            <Button href="/kontakt" variant="outline" className="mt-3 w-full" size="sm">
-              Daniel kontaktieren
-            </Button>
+            <p className="mt-1 text-base font-semibold text-forest">
+              Ihr braucht Beratung für Software?
+            </p>
+            <p className="mt-1 text-sm text-ink-soft">Meldet euch bei Daniel.</p>
+            <ContactTriggerButton
+              preset="daniel"
+              variant="outline"
+              className="mt-4 w-full"
+              size="sm"
+            >
+              Software mit Daniel planen →
+            </ContactTriggerButton>
           </div>
         </div>
       </CtaBand>

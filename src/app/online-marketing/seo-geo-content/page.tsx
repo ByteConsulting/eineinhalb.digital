@@ -1,14 +1,13 @@
+import { ContactTriggerButton } from "@/components/contact-modal";
 import {
   Container,
   CtaBand,
-  PriceCard,
   ScribbleQuoteBox,
   Section,
   SectionHeading,
 } from "@/components/sections";
-import { SeoPhases } from "@/components/seo-phases";
+import { SeoDetailsTabs, SeoPhases } from "@/components/seo-phases";
 import { Button } from "@/components/ui/button";
-import { pricing } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -53,9 +52,9 @@ export default function SeoGeoContentPage() {
             Grundlage und Fachwissen für SEO und GEO.
           </p>
           <div className="mt-8">
-            <Button href="/kontakt" size="lg">
-              Erstgespräch vereinbaren
-            </Button>
+            <ContactTriggerButton preset="seo" size="lg">
+              SEO richtig angehen! →
+            </ContactTriggerButton>
           </div>
 
           <div className="mt-10 space-y-6">
@@ -116,25 +115,91 @@ export default function SeoGeoContentPage() {
       <Section>
         <Container>
           <SectionHeading
-            eyebrow="Timing und was du bekommst in einem:"
+            eyebrow="Timing und was ihr bekommt"
             eyebrowVariant="tag"
             title="Ablauf der Zusammenarbeit"
           />
           <SeoPhases />
+
+          <div className="mt-16">
+            <SectionHeading
+              eyebrow="Was ihr im Detail bekommt"
+              eyebrowVariant="tag"
+              title="Vom Audit bis zur Aktivierung"
+            />
+            <SeoDetailsTabs />
+          </div>
         </Container>
       </Section>
 
       <Section id="preise" className="bg-sand/40">
         <Container>
           <SectionHeading
-            eyebrow="Preispakete"
-            title="SEO, GEO und Content – einmalig oder begleitet"
-            lead="Website-Strategie ausrichten, dann sparren – oder zuerst mit dem Audit starten."
+            eyebrow="Investition"
+            eyebrowVariant="tag"
+            title="SEO/GEO & Content"
           />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            <PriceCard {...pricing.seoAudit} />
-            <PriceCard {...pricing.seoSparring} featured />
-            <PriceCard {...pricing.workshop} href="/workshops" />
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="rounded-2xl border border-forest bg-forest p-6 text-white sm:p-8">
+              <p className="text-sm leading-relaxed text-white/85">
+                Strategie und Begleitung für eure Sichtbarkeit in der klassischen
+                Suche und in der KI-Suche.
+              </p>
+              <p className="mt-6">
+                <span className="font-display text-4xl tracking-tight">
+                  1.599 €
+                </span>
+                <span className="ml-2 text-sm text-white/75">
+                  pro Monat, zzgl. MwSt.
+                </span>
+              </p>
+              <ul className="mt-6 space-y-2.5 text-sm text-white/85">
+                {[
+                  "Audit: euer aktueller Stand",
+                  "Strategie: Keyword- und URL-Plan, Website-Struktur",
+                  "KI-Suche: KI-Readiness und Prompt-Check",
+                  "Roadmap: priorisierte Maßnahmen",
+                  "Aktivierung: Content, Technik, Monitoring und Sparring",
+                ].map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <span className="text-amber-soft" aria-hidden="true">
+                      ▸
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <ContactTriggerButton
+                  preset="seo"
+                  className="bg-amber text-forest-deep hover:bg-amber-soft"
+                  size="lg"
+                >
+                  SEO richtig angehen! →
+                </ContactTriggerButton>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-6 sm:p-8">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-copper-deep">
+                  Laufzeit
+                </p>
+                <h3 className="mt-2 font-display text-2xl text-forest">
+                  Mindestens 6 Monate
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
+                  Die Mindestlaufzeit beträgt 6 Monate einschließlich der
+                  strategischen Vorarbeit. Für echte Wirkung empfehlen wir 12
+                  Monate.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button href="#fahrplan" variant="outline" size="sm">
+                  Zum Fahrplan ↑
+                </Button>
+              </div>
+            </div>
           </div>
         </Container>
       </Section>
@@ -181,12 +246,13 @@ export default function SeoGeoContentPage() {
       </Section>
 
       <CtaBand
-        title="Lass uns SEO ein letztes mal richtig angehen! ;-)"
-        signoff={"Ich freu mich von dir zu hören!\nTorben"}
-        primaryLabel="Erstgespräch vereinbaren"
-        secondaryHref="/online-marketing/strategie"
-        secondaryLabel="Nutzerorientiertes Online Marketing"
-      />
+        title="Lasst uns SEO ein letztes Mal richtig angehen!"
+        signoff={"Ich freue mich, von euch zu hören!\nTorben"}
+      >
+        <ContactTriggerButton preset="seo" size="lg">
+          SEO mit Torben starten →
+        </ContactTriggerButton>
+      </CtaBand>
     </>
   );
 }

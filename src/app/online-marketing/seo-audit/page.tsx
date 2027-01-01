@@ -1,5 +1,11 @@
 import {
-  CheckList,
+  CheckpointsExplorer,
+  DocumentsExplorer,
+  type CheckpointItem,
+  type DocumentItem,
+} from "@/components/audit-explorer";
+import { ContactTriggerButton } from "@/components/contact-modal";
+import {
   Container,
   CtaBand,
   PriceCard,
@@ -34,6 +40,89 @@ const processSteps = [
   },
 ];
 
+const seoCheckpoints: CheckpointItem[] = [
+  {
+    title: "Nutzerzahlen & Traffic-Quellen",
+    focus:
+      "Wir analysieren, wie viele Besucher über organische Suche, KI-Systeme und weitere Quellen kommen und wie sie sich verhalten.",
+    result:
+      "Belastbare Ausgangsbasis statt Bauchgefühl darüber, was heute wirklich Traffic und Leads bringt.",
+  },
+  {
+    title: "Rankings & Landingpages",
+    focus:
+      "Wir prüfen bestehende Keyword-Rankings, Kannibalisierung, Einstiegsseiten und verdeckte Potenziale auf Seite 2.",
+    result:
+      "Klare Übersicht, welche Seiten stärken, bündeln oder neu aufgesetzt werden sollten.",
+  },
+  {
+    title: "Content-Qualität & Suchintention",
+    focus:
+      "Wir gleichen eure Inhalte mit der tatsächlichen Suchintention und den Fragen eurer Zielgruppe ab.",
+    result:
+      "Konkrete Hinweise, wo Tiefe, Struktur oder Nutzerfokus für bessere Conversions fehlen.",
+  },
+  {
+    title: "Indexierung & SEO-Technik",
+    focus:
+      "Wir prüfen Crawling, Indexierung, Statuscodes, Canonicals, Core Web Vitals und saubere Seitenarchitektur.",
+    result:
+      "Priorisierte technische Fehlerliste für schnelle Sichtbarkeits- und Performance-Gewinne.",
+  },
+  {
+    title: "UX-Überblick",
+    focus:
+      "Wir bewerten Lesbarkeit, interne Verlinkung, mobile Nutzbarkeit und Führung zu relevanten Handlungszielen.",
+    result:
+      "Praxisnahe UX-Empfehlungen, damit organischer Traffic nicht wirkungslos verpufft.",
+  },
+  {
+    title: "Wettbewerber-Benchmark",
+    focus:
+      "Wir untersuchen, welche Themen, Formate und Strukturen bei euren stärksten organischen Wettbewerbern funktionieren.",
+    result:
+      "Klare Positionierungschancen und Lücken, die ihr gezielt besetzen könnt.",
+  },
+  {
+    title: "GEO- & KI-Readiness",
+    focus:
+      "Wir testen, wie eure Marke und Inhalte in KI-Suchsystemen wie ChatGPT, Perplexity und AI Overviews zitiert werden.",
+    result:
+      "Konkreter Readiness-Check mit Maßnahmen für maximale Zitierfähigkeit in der KI-Suche.",
+  },
+];
+
+const seoDocuments: DocumentItem[] = [
+  {
+    title: "Das SEO & GEO Strategie-Dossier",
+    subtitle: "PDF-Präsentation",
+    format: "PDF-Präsentation",
+    benefit:
+      "Alle Erkenntnisse zu Sichtbarkeit, Content, UX, Wettbewerb und KI-Suche verständlich aufbereitet und direkt priorisiert.",
+  },
+  {
+    title: "Der Rankingstatus & Potenzial-Analyse",
+    subtitle: "Excel/Google Sheets",
+    format: "Excel / Google Sheets",
+    benefit:
+      "Strukturierte Datentabelle zu aktuellen Rankings, Suchvolumina, Chancen-Keywords und Landingpage-Zuordnung.",
+  },
+  {
+    title: "Das Tech-SEO Fehlerprotokoll",
+    subtitle: "Excel/Google Sheets",
+    format: "Excel / Google Sheets",
+    benefit:
+      "Klare Fehler- und Aufgabenliste für Entwickler und Redaktion nach Dringlichkeit sortiert.",
+  },
+  {
+    title: "Das Management Summary",
+    subtitle: "One-Pager als PDF",
+    format: "One-Pager PDF",
+    benefit:
+      "Die wichtigsten Hebel, benötigten Ressourcen und nächsten Schritte auf einer Seite für die Entscheidungsfindung.",
+  },
+];
+
 export default function SeoAuditPage() {
   return (
     <>
@@ -52,9 +141,9 @@ export default function SeoAuditPage() {
             eurer organischen Sichtbarkeit.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/kontakt" size="lg">
-              SEO Audit anfragen
-            </Button>
+            <ContactTriggerButton preset="seoaudit" size="lg">
+              SEO/GEO Klarheit schaffen! →
+            </ContactTriggerButton>
             <Button href="/online-marketing/seo-geo-content" variant="outline" size="lg">
               Mehr zu SEO/GEO
             </Button>
@@ -72,40 +161,22 @@ export default function SeoAuditPage() {
       </Section>
 
       <Section className="bg-sand/60">
-        <Container className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <SectionHeading title="Was wir prüfen:" />
-            <div className="mt-6">
-              <CheckList
-                items={[
-                  "Nutzerzahlen & Traffic-Quellen",
-                  "Rankings & Landingpages",
-                  "Content-Qualität & Suchintention",
-                  "Indexierung & SEO-Technik",
-                  "UX-Überblick",
-                  "Wettbewerber-Benchmark",
-                  "GEO- & KI-Readiness",
-                ]}
-              />
-            </div>
-          </div>
-          <div>
-            <SectionHeading title="Was du bekommst:" />
-            <ol className="mt-6 space-y-3">
-              {[
-                "Das SEO & GEO Strategie-Dossier (PDF-Präsentation)",
-                "Der Rankingstatus & Potenzial-Analyse (Excel/Google Sheets)",
-                "Das Tech-SEO Fehlerprotokoll (Excel/Google Sheets)",
-                "Das Management Summary (One-Pager als PDF)",
-              ].map((item, idx) => (
-                <li key={item} className="flex gap-3 text-sm sm:text-base">
-                  <span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center bg-forest/10 text-xs font-bold text-forest">
-                    {idx + 1}
-                  </span>
-                  <span className="text-ink-soft">{item}</span>
-                </li>
-              ))}
-            </ol>
+        <Container>
+          <SectionHeading
+            eyebrow="Prüfumfang"
+            eyebrowVariant="tag"
+            title="Was wir prüfen:"
+            lead="Klickt auf einen Prüfpunkt, um zu sehen, was wir konkret analysieren."
+          />
+          <CheckpointsExplorer items={seoCheckpoints} itemLabel="Prüfpunkt" />
+
+          <div className="mt-16">
+            <SectionHeading
+              eyebrow="Ergebnisse"
+              eyebrowVariant="tag"
+              title="Was ihr bekommt:"
+            />
+            <DocumentsExplorer items={seoDocuments} />
           </div>
         </Container>
       </Section>
@@ -144,13 +215,14 @@ export default function SeoAuditPage() {
       </Section>
 
       <CtaBand
-        title="Wenns noch Fragen gibt, einfach melden."
+        title="Wenn es noch Fragen gibt, meldet euch einfach."
         lead="Wir klären in 30 Minuten, wie eine Zusammenarbeit aussehen kann."
         signoff={"Ich freu mich!\nTorben"}
-        primaryLabel="Erstgespräch vereinbaren"
-        secondaryHref="/online-marketing/seo-geo-content"
-        secondaryLabel="SEO/GEO Leistung"
-      />
+      >
+        <ContactTriggerButton preset="seoaudit" size="lg">
+          SEO/GEO Audit mit Torben starten →
+        </ContactTriggerButton>
+      </CtaBand>
     </>
   );
 }
